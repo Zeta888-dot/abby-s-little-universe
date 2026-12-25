@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fff4f8">
+  <meta name="description" content="Abby's Little Universe — a tiny corner of the internet made just for Abby, filled with random surprises, compliments, mini-games, and birthday magic.">
+  <title>Abby's Little Universe 🎀</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%80%3C/text%3E%3C/svg%3E">
+  <!-- Fonts: Playfair Display, Poppins & Caveat (self-hosted from Google Fonts, so they work offline) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="welcome-open">
+
+  <!-- ── Hand-drawn icon sprite ───────────────────────────── -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-bow" viewBox="0 0 64 64">
+      <path d="M30 27C24 15 8 11 5.5 21.5 3.2 31.3 17 33.8 30 28.5Z" fill="currentColor"/>
+      <path d="M34 27C40 15 56 11 58.5 21.5 60.8 31.3 47 33.8 34 28.5Z" fill="currentColor"/>
+      <path d="M28.5 32.5c-4.2 8-9.4 15.2-17.2 21 8.8.7 16.8-4.9 21.7-14.7z" fill="currentColor" opacity=".82"/>
+      <path d="M35.5 32.5c4.2 8 9.4 15.2 17.2 21-8.8.7-16.8-4.9-21.7-14.7z" fill="currentColor" opacity=".82"/>
+      <rect x="26.5" y="23.5" width="11" height="13" rx="5.5" fill="currentColor"/>
+      <path d="M13 21c2-4 7-4.3 11.5-1.5M51 21c-2-4-7-4.3-11.5-1.5" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 64 64">
+      <path d="M32 54S8 39.5 8 22.5C8 13.8 14.8 8 22.3 8c4.3 0 7.8 2 9.7 5.2C33.9 10 37.4 8 41.7 8 49.2 8 56 13.8 56 22.5 56 39.5 32 54 32 54Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 64 64">
+      <path d="M32 7l7.3 15.4L56 24.8 43.8 36.2 47 53 32 44.6 17 53l3.2-16.8L8 24.8l16.7-2.4z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-sparkle" viewBox="0 0 64 64">
+      <path d="M32 4c2.4 15.3 8.7 21.6 24 24-15.3 2.4-21.6 8.7-24 24-2.4-15.3-8.7-21.6-24-24 15.3-2.4 21.6-8.7 24-24Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-flower" viewBox="0 0 64 64">
+      <g fill="currentColor">
+        <ellipse cx="32" cy="15" rx="9" ry="12"/>
+        <ellipse cx="32" cy="49" rx="9" ry="12"/>
+        <ellipse cx="15" cy="32" rx="12" ry="9"/>
+        <ellipse cx="49" cy="32" rx="12" ry="9"/>
+        <ellipse cx="20" cy="20" rx="9" ry="11" transform="rotate(-45 20 20)"/>
+        <ellipse cx="44" cy="44" rx="9" ry="11" transform="rotate(-45 44 44)"/>
+        <ellipse cx="44" cy="20" rx="9" ry="11" transform="rotate(45 44 20)"/>
+        <ellipse cx="20" cy="44" rx="9" ry="11" transform="rotate(45 20 44)"/>
+      </g>
+      <circle cx="32" cy="32" r="8.5" fill="#fff7d6" stroke="rgba(184,61,116,.35)" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-cloud" viewBox="0 0 64 64">
+      <g fill="currentColor">
+        <circle cx="20" cy="38" r="11"/><circle cx="33" cy="29" r="14"/><circle cx="46" cy="37" r="12"/>
+        <rect x="12" y="37" width="44" height="14" rx="7"/>
+      </g>
+    </symbol>
+    <symbol id="i-gift" viewBox="0 0 64 64">
+      <g fill="currentColor">
+        <rect x="9" y="27" width="46" height="29" rx="6"/>
+        <rect x="6" y="20" width="52" height="12" rx="5"/>
+        <rect x="28" y="20" width="8" height="36"/>
+        <path d="M32 21c-2-9-15-13-18-5-2 6 8 8 18 5Zm0 0c2-9 15-13 18-5 2 6-8 8-18 5Z"/>
+      </g>
+    </symbol>
+    <symbol id="i-music" viewBox="0 0 64 64">
+      <path d="M25 47V18l25-5v27" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="18" cy="47" r="8" fill="currentColor"/><circle cx="43" cy="40" r="8" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 64 64">
+      <rect x="13" y="28" width="38" height="28" rx="9" fill="currentColor"/>
+      <path d="M21 29v-8a11 11 0 0 1 22 0v8" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="32" cy="40" r="4" fill="#fff7fa"/><rect x="30" y="41" width="4" height="8" rx="2" fill="#fff7fa"/>
+    </symbol>
+    <symbol id="i-envelope" viewBox="0 0 64 64">
+      <rect x="6" y="14" width="52" height="36" rx="8" fill="currentColor"/>
+      <path d="M9 19l23 17 23-17" fill="none" stroke="#fff7fa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 64 64">
+      <path d="M32 52V14M16 29l16-16 16 16" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 64 64">
+      <path d="M10 32h44M36 14l18 18-18 18" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-cake" viewBox="0 0 64 64">
+      <g fill="currentColor">
+        <rect x="8" y="33" width="48" height="21" rx="6"/>
+        <rect x="13" y="24" width="38" height="13" rx="6"/>
+        <rect x="30" y="7" width="4" height="13" rx="2"/>
+        <path d="M32 2c5 5 5 8 0 11-5-3-5-6 0-11Z"/>
+        <rect x="4" y="54" width="56" height="4" rx="2"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to Abby's universe</a>
+
+  <!-- ── Welcome experience ───────────────────────────────── -->
+  <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" aria-describedby="welcomeDesc">
+    <div class="welcome-decor" aria-hidden="true">
+      <div class="w-orb w-orb-1"></div>
+      <div class="w-orb w-orb-2"></div>
+      <div class="w-orb w-orb-3"></div>
+      <div class="w-cloud w-cloud-1"></div>
+      <div class="w-cloud w-cloud-2"></div>
+      <div class="w-planet">
+        <span class="w-planet-ball"></span>
+        <span class="w-planet-ring"></span>
+        <svg class="ico w-planet-heart"><use href="#i-heart"></use></svg>
+      </div>
+      <span class="w-twinkle wt-1">✦</span>
+      <span class="w-twinkle wt-2">✦</span>
+      <span class="w-twinkle wt-3">✦</span>
+      <span class="w-twinkle wt-4">✦</span>
+      <span class="w-twinkle wt-5">✧</span>
+      <div class="welcome-note wn-1">
+        <span class="wn-pin"></span>
+        <span class="wn-script">you are so loved</span>
+        <span class="wn-emoji">🎀</span>
+      </div>
+      <div class="welcome-note wn-2">
+        <svg class="ico"><use href="#i-star"></use></svg>
+        <span>50 tiny surprises inside</span>
+      </div>
+      <div class="welcome-note wn-3">
+        <span class="wn-emoji">🍓</span>
+        <span>made with love (and sprinkles)</span>
+      </div>
+    </div>
+
+    <div class="welcome-card">
+      <div class="welcome-lace" aria-hidden="true"></div>
+      <div class="welcome-bow" aria-hidden="true">
+        <svg class="ico"><use href="#i-bow"></use></svg>
+      </div>
+      <p class="welcome-kicker">a tiny corner of the internet · est. just for you</p>
+      <h2 class="welcome-title" id="welcomeTitle">Hey Abbyyy!! <span class="welcome-title-emoji" aria-hidden="true">🎀</span></h2>
+      <p class="welcome-desc" id="welcomeDesc">Someone made a tiny corner of the internet just for you.</p>
+      <div class="welcome-actions">
+        <button class="btn btn-primary btn-huge" id="enterBtn" type="button">
+          Enter my little universe <span aria-hidden="true">♡</span>
+        </button>
+        <button class="welcome-music-link" id="enterMusicBtn" type="button">
+          <svg class="ico" aria-hidden="true"><use href="#i-music"></use></svg>
+          step inside with music on
+        </button>
+      </div>
+      <p class="welcome-foot">No tickets. No rules. Just your kind of happiness.</p>
+      <div class="welcome-sparkles" aria-hidden="true"><span>✦</span><span>♡</span><span>✦</span></div>
+    </div>
+    <p class="welcome-signature" aria-hidden="true">— with all the love, from your little universe</p>
+  </div>
+
+  <!-- ── Ambient background layers ────────────────────────── -->
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+    <div class="ambient-blob blob-3"></div>
+    <div class="ambient-cloud cloud-1"><i></i><i></i><i></i></div>
+    <div class="ambient-cloud cloud-2"><i></i><i></i><i></i></div>
+    <div class="ambient-cloud cloud-3"><i></i><i></i><i></i></div>
+    <div class="ambient-stars" id="ambientStars"></div>
+    <div class="ambient-hearts" id="ambientHearts"></div>
+  </div>
+
+  <!-- ── Header ───────────────────────────────────────────── -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#surprises" class="brand" aria-label="Abby's Little Universe — back to the top">
+        <span class="brand-mark" aria-hidden="true"><svg class="ico"><use href="#i-bow"></use></svg></span>
+        <span class="brand-text">
+          <span class="brand-script">Abby's</span>
+          <span class="brand-caps">Little Universe</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#surprises" class="nav-link is-active" data-nav-link="surprises">Surprises</a>
+        <a href="#playroom" class="nav-link" data-nav-link="playroom">Playroom</a>
+        <a href="#birthday" class="nav-link" data-nav-link="birthday">Birthday</a>
+        <a href="#secret" class="nav-link" data-nav-link="secret">Secret</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Play background music">
+          <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="music-label" id="musicLabel">Music off</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ── 1. Random surprise generator ───────────────────── -->
+    <section class="section hero-section" id="surprises" aria-labelledby="surpriseHeading">
+      <div class="hero-intro reveal">
+        <span class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-sparkle"></use></svg> your personal happiness generator</span>
+        <h1 id="surpriseHeading">A whole little universe,<br><em>just for you.</em></h1>
+        <p class="hero-sub">Press the button, Abby. The universe has picked out <strong id="totalSurprises">50</strong> little somethings, and it is very excited to show you.</p>
+      </div>
+
+      <div class="surprise-shell reveal">
+        <div class="sticker sticker-left" aria-hidden="true">
+          <span class="polaroid">
+            <span class="polaroid-art">🎀</span>
+            <span class="polaroid-caption">officially the birthday girl</span>
+          </span>
+          <span class="sticker-flower"><svg class="ico"><use href="#i-flower"></use></svg></span>
+        </div>
+        <div class="sticker sticker-right" aria-hidden="true">
+          <span class="sticker-cloud"><svg class="ico"><use href="#i-cloud"></use></svg></span>
+          <span class="sticker-note">psst… press the button <span>♡</span></span>
+          <span class="sticker-spark">✦</span>
+        </div>
+
+        <div class="surprise-machine">
+          <div class="machine-topbar">
+            <span class="machine-brand"><i aria-hidden="true"></i> the happiness-o-matic</span>
+            <span class="surprise-counter" aria-live="polite">
+              <span><strong id="openedCount">0</strong> / <span id="totalCount">50</span> opened</span>
+              <span class="kept-counter" id="keptCounter" hidden>· <strong id="keptCount">0</strong> kept <span aria-hidden="true">♡</span></span>
+            </span>
+          </div>
+
+          <div class="surprise-stage" id="surpriseStage" aria-live="polite" aria-atomic="true">
+            <div class="stage-empty">
+              <div class="empty-envelope" aria-hidden="true">
+                <span class="empty-envelope-back"></span>
+                <span class="empty-letter">
+                  <i>♡</i><i>✦</i><i>♡</i>
+                </span>
+                <span class="empty-envelope-front"></span>
+                <span class="empty-seal">A</span>
+                <span class="empty-spark e1">✦</span>
+                <span class="empty-spark e2">✧</span>
+                <span class="empty-spark e3">✦</span>
+              </div>
+              <p class="empty-title">Your surprise is waiting…</p>
+              <p class="empty-sub">Go on, press the button. The universe is practically bouncing.</p>
+            </div>
+          </div>
+
+          <div class="surprise-actions">
+            <button class="btn btn-primary btn-big" id="surpriseBtn" type="button">
+              <span class="btn-twinkle" aria-hidden="true">✦</span>
+              Give me something random!!
+              <span class="btn-twinkle" aria-hidden="true">✦</span>
+            </button>
+            <button class="btn btn-soft keep-btn" id="keepBtn" type="button" aria-pressed="false" hidden>
+              <span class="keep-icon" aria-hidden="true">♡</span>
+              <span id="keepLabel">Keep this one</span>
+            </button>
+          </div>
+          <p class="machine-footnote">Ten kinds of surprises. No two presses quite the same. Pinky promise.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 2. The playroom ────────────────────────────────── -->
+    <section class="section playroom-section" id="playroom" aria-labelledby="playroomHeading">
+      <header class="section-head reveal">
+        <span class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-heart"></use></svg> the playroom</span>
+        <h2 id="playroomHeading">Little things to <em>play with</em></h2>
+        <p>Six tiny toys, zero instructions required. Go on, poke them all.</p>
+      </header>
+
+      <div class="bento-grid">
+
+        <!-- 01 · Compliment Machine -->
+        <article class="widget widget-compliment reveal" aria-labelledby="complimentTitle">
+          <header class="widget-head">
+            <div>
+              <p class="widget-kicker">01 · serotonin, on tap</p>
+              <h3 id="complimentTitle">The Compliment Machine</h3>
+            </div>
+            <span class="widget-sticker ws-pink" aria-hidden="true"><svg class="ico"><use href="#i-flower"></use></svg></span>
+          </header>
+          <div class="compliment-layout">
+            <div class="cmachine" aria-hidden="true">
+              <div class="cm-antenna">
+                <span class="cm-antenna-stick"></span>
+                <span class="cm-antenna-heart"><svg class="ico"><use href="#i-heart"></use></svg></span>
+              </div>
+              <div class="cm-globe">
+                <span class="cm-face" id="complimentFace">♡</span>
+                <span class="cm-shine"></span>
+                <span class="cm-gumball g1"></span><span class="cm-gumball g2"></span><span class="cm-gumball g3"></span>
+              </div>
+              <div class="cm-neck">
+                <span class="cm-light"></span><span class="cm-light"></span><span class="cm-light"></span>
+              </div>
+              <div class="cm-base">
+                <span class="cm-slot"></span>
+                <span class="cm-plate">HAPPINESS<br>DISPENSER</span>
+                <span class="cm-knob"></span>
+                <span class="cm-foot f1"></span><span class="cm-foot f2"></span>
+              </div>
+            </div>
+            <div class="compliment-content">
+              <div class="compliment-bubble">
+                <span class="bubble-quote" aria-hidden="true">“</span>
+                <p id="complimentText" aria-live="polite">You have the kind of smile that makes ordinary days feel like little celebrations.</p>
+              </div>
+              <button class="btn btn-primary btn-small" id="complimentBtn" type="button">
+                Give me a compliment <span aria-hidden="true">♡</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 · Mystery Boxes -->
+        <article class="widget widget-boxes reveal" aria-labelledby="boxesTitle">
+          <header class="widget-head">
+            <div>
+              <p class="widget-kicker">02 · choose wisely (or don't)</p>
+              <h3 id="boxesTitle">Pick Your Mystery Box</h3>
+            </div>
+            <span class="widget-sticker ws-lav" aria-hidden="true"><svg class="ico"><use href="#i-gift"></use></svg></span>
+          </header>
+          <div class="boxes-grid" role="group" aria-label="Three mystery boxes">
+            <button class="mystery-box box-rose" type="button" data-box="0" aria-label="Open mystery box number 1">
+              <span class="box-art" aria-hidden="true">
+                <span class="box-emoji">?</span>
+                <span class="box-body"><i class="ribbon-v"></i></span>
+                <span class="box-lid"><i class="ribbon-h"></i></span>
+                <span class="box-bow"><i></i><i></i><b></b></span>
+                <span class="box-spark s1">✦</span><span class="box-spark s2">✦</span>
+              </span>
+              <span class="box-name">Rosy box</span>
+              <span class="box-hint">tap to unwrap</span>
+            </button>
+            <button class="mystery-box box-lilac" type="button" data-box="1" aria-label="Open mystery box number 2">
+              <span class="box-art" aria-hidden="true">
+                <span class="box-emoji">?</span>
+                <span class="box-body"><i class="ribbon-v"></i></span>
+                <span class="box-lid"><i class="ribbon-h"></i></span>
+                <span class="box-bow"><i></i><i></i><b></b></span>
+                <span class="box-spark s1">✦</span><span class="box-spark s2">✦</span>
+              </span>
+              <span class="box-name">Lilac box</span>
+              <span class="box-hint">tap to unwrap</span>
+            </button>
+            <button class="mystery-box box-butter" type="button" data-box="2" aria-label="Open mystery box number 3">
+              <span class="box-art" aria-hidden="true">
+                <span class="box-emoji">?</span>
+                <span class="box-body"><i class="ribbon-v"></i></span>
+                <span class="box-lid"><i class="ribbon-h"></i></span>
+                <span class="box-bow"><i></i><i></i><b></b></span>
+                <span class="box-spark s1">✦</span><span class="box-spark s2">✦</span>
+              </span>
+              <span class="box-name">Butter box</span>
+              <span class="box-hint">tap to unwrap</span>
+            </button>
+          </div>
+          <div class="box-reveal" id="boxReveal" aria-live="polite">
+            <div class="box-reveal-empty" id="boxRevealEmpty">
+              <span aria-hidden="true">🎀</span> Three little boxes. One is <em>probably</em> hiding a tiny pony.
+            </div>
+            <div class="box-reveal-content" id="boxRevealContent" hidden>
+              <span class="box-reveal-emoji" id="boxRevealEmoji" aria-hidden="true">🎁</span>
+              <div class="box-reveal-copy">
+                <span class="box-reveal-type" id="boxRevealType">a tiny gift</span>
+                <strong id="boxRevealTitle">Something lovely</strong>
+                <p id="boxRevealText"></p>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-ghost btn-tiny" id="rewrapBtn" type="button" hidden>
+            Rewrap all three <span aria-hidden="true">↻</span>
+          </button>
+        </article>
+
+        <!-- 03 · Pookie Meter -->
+        <article class="widget widget-meter reveal" aria-labelledby="meterTitle">
+          <header class="widget-head">
+            <div>
+              <p class="widget-kicker">03 · peer-reviewed by nobody</p>
+              <h3 id="meterTitle">The Pookie Meter</h3>
+            </div>
+            <span class="widget-sticker ws-butter" aria-hidden="true"><svg class="ico"><use href="#i-star"></use></svg></span>
+          </header>
+          <div class="meter-stage">
+            <span class="meter-sparkle ms-1" aria-hidden="true">✦</span>
+            <span class="meter-sparkle ms-2" aria-hidden="true">✧</span>
+            <svg class="pookie-gauge" viewBox="0 0 260 150" role="img" aria-label="A pastel pookie-o-meter gauge with a needle">
+              <defs>
+                <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ffb1cc"/>
+                  <stop offset="48%" stop-color="#f58fb8"/>
+                  <stop offset="100%" stop-color="#a274e0"/>
+                </linearGradient>
+              </defs>
+              <path class="gauge-track" d="M 30 130 A 100 100 0 0 1 230 130" pathLength="100"/>
+              <path class="gauge-fill" id="gaugeFill" d="M 30 130 A 100 100 0 0 1 230 130" pathLength="100"/>
+              <g class="gauge-ticks" aria-hidden="true">
+                <line x1="51" y1="101" x2="59" y2="104"/><line x1="66" y1="76" x2="72" y2="81"/>
+                <line x1="88" y1="57" x2="92" y2="64"/><line x1="115.5" y1="47.5" x2="117" y2="55"/>
+                <line x1="144.5" y1="47.5" x2="143" y2="55"/><line x1="172" y1="57" x2="168" y2="64"/>
+                <line x1="194" y1="76" x2="188" y2="81"/><line x1="209" y1="101" x2="201" y2="104"/>
+              </g>
+              <g class="gauge-needle" id="gaugeNeedle" transform="rotate(-90 130 130)">
+                <line x1="130" y1="134" x2="130" y2="50"/>
+                <circle cx="130" cy="130" r="11" class="needle-hub"/>
+                <circle cx="130" cy="130" r="4.5" class="needle-dot"/>
+              </g>
+            </svg>
+            <div class="meter-labels" aria-hidden="true"><span>barely cute</span><span>illegally cute</span></div>
+            <div class="meter-value-wrap" aria-hidden="true">
+              <span class="meter-value" id="meterValue">???</span>
+              <span class="meter-unit" id="meterUnit">% pookie</span>
+            </div>
+          </div>
+          <p class="meter-verdict" id="meterVerdict" aria-live="polite">The meter is feeling shy. Give the little dial a spin.</p>
+          <button class="btn btn-primary btn-small" id="meterBtn" type="button">
+            Measure my pookieness <span aria-hidden="true">✨</span>
+          </button>
+        </article>
+
+        <!-- 04 · Fortune Cookie -->
+        <article class="widget widget-fortune reveal" id="fortuneWidget" aria-labelledby="fortuneTitle">
+          <header class="widget-head">
+            <div>
+              <p class="widget-kicker">04 · a very serious prophecy</p>
+              <h3 id="fortuneTitle">Fortune Cookie</h3>
+            </div>
+            <span class="widget-sticker ws-mint" aria-hidden="true"><svg class="ico"><use href="#i-sparkle"></use></svg></span>
+          </header>
+          <div class="fortune-stage">
+            <button class="cookie-btn" id="cookieBtn" type="button" aria-label="Crack open the fortune cookie">
+              <svg class="cookie-svg" viewBox="0 0 170 122" aria-hidden="true">
+                <defs>
+                  <linearGradient id="cookieGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#ffe2a6"/>
+                    <stop offset=".55" stop-color="#f7b96b"/>
+                    <stop offset="1" stop-color="#e9994f"/>
+                  </linearGradient>
+                  <clipPath id="cookieClipLeft"><path d="M0 0H78L84 22 76 46 86 70 78 122H0Z"/></clipPath>
+                  <clipPath id="cookieClipRight"><path d="M170 0H78L84 22 76 46 86 70 78 122H170Z"/></clipPath>
+                  <g id="cookieShape">
+                    <path d="M16 66C16 36 46 22 85 41 124 22 154 36 154 66 154 94 124 106 85 88 46 106 16 94 16 66Z" fill="url(#cookieGrad)" stroke="#d88a45" stroke-width="3"/>
+                    <path d="M34 63c13-14 28-11 39 4M136 63c-13-16-28-12-39 4" fill="none" stroke="#d98b46" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+                    <path d="M52 44c5-8 13-12 22-11M118 44c-5-8-13-12-22-11" fill="none" stroke="#fff1cf" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+                    <circle cx="61" cy="74" r="3" fill="#d98b46" opacity=".55"/><circle cx="108" cy="76" r="2.5" fill="#d98b46" opacity=".55"/>
+                    <circle cx="85" cy="59" r="3" fill="#d98b46" opacity=".5"/>
+                  </g>
+                </defs>
+                <g class="cookie-half cookie-left" clip-path="url(#cookieClipLeft)"><use href="#cookieShape"/></g>
+                <g class="cookie-half cookie-right" clip-path="url(#cookieClipRight)"><use href="#cookieShape"/></g>
+              </svg>
+              <span class="cookie-hint">tap the cookie to crack it</span>
+            </button>
+            <div class="fortune-slip" id="fortuneSlip">
+              <span class="fortune-slip-label" id="fortuneSlipLabel">✦ your fortune ✦</span>
+              <p class="fortune-text" id="fortuneText">A tiny prophecy is folded inside. Go on, crack it open.</p>
+              <span class="fortune-lucky" id="fortuneLucky" hidden></span>
+            </div>
+          </div>
+          <button class="btn btn-soft btn-small" id="fortuneAgainBtn" type="button" hidden>
+            Crack another cookie <span aria-hidden="true">↻</span>
+          </button>
+        </article>
+
+        <!-- 05 · Daily Pookie Mission -->
+        <article class="widget widget-mission reveal" aria-labelledby="missionTitle">
+          <header class="widget-head">
+            <div>
+              <p class="widget-kicker">05 · a tiny quest for today</p>
+              <h3 id="missionTitle">Daily Pookie Mission</h3>
+            </div>
+            <span class="widget-sticker ws-rose" aria-hidden="true"><svg class="ico"><use href="#i-bow"></use></svg></span>
+          </header>
+          <div class="mission-note">
+            <span class="mission-tape" aria-hidden="true"></span>
+            <span class="mission-tag" id="missionTag">MISSION PENDING</span>
+            <p class="mission-text" id="missionText" aria-live="polite">Every legend needs a tiny quest. Press the button and the universe will hand you one.</p>
+            <div class="mission-meta">
+              <span id="missionMeta">For Abby, obviously.</span>
+              <span class="mission-sign" aria-hidden="true">xoxo</span>
+            </div>
+          </div>
+          <div class="mission-actions">
+            <button class="btn btn-primary btn-small" id="missionBtn" type="button">
+              Give me a mission <span aria-hidden="true">✨</span>
+            </button>
+            <span class="mission-count" id="missionCount">0 missions accepted</span>
+          </div>
+        </article>
+
+        <!-- 06 · This or That -->
+        <article class="widget widget-thisorthat reveal" aria-labelledby="totTitle">
+          <div class="tot-side">
+            <header class="widget-head">
+              <div>
+                <p class="widget-kicker">06 · the ultimate personality test</p>
+                <h3 id="totTitle">This or That</h3>
+              </div>
+              <span class="widget-sticker ws-lilac" aria-hidden="true"><svg class="ico"><use href="#i-star"></use></svg></span>
+            </header>
+            <p class="tot-blurb">Tiny dilemmas, zero wrong answers. Just follow the little pull in your heart.</p>
+            <div class="tot-progress-wrap">
+              <div class="tot-dots" id="totDots" aria-hidden="true"></div>
+              <span class="tot-progress-text" id="totProgressText">1 / 8</span>
+            </div>
+            <div class="tot-doodle" aria-hidden="true">
+              <span>this</span><svg class="ico"><use href="#i-heart"></use></svg><span>that</span>
+            </div>
+          </div>
+          <div class="tot-play">
+            <p class="tot-step" id="totStep">Question one</p>
+            <h4 class="tot-question" id="totQuestion">Pink or Purple?</h4>
+            <div class="tot-choices" id="totChoices"></div>
+            <div class="tot-feedback" id="totFeedback" hidden>
+              <span class="tot-feedback-emoji" id="totFeedbackEmoji" aria-hidden="true">♡</span>
+              <p id="totFeedbackText" aria-live="polite"></p>
+            </div>
+            <button class="btn btn-soft btn-small" id="totNextBtn" type="button" hidden>
+              Next cute dilemma <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── 3. Birthday corner ─────────────────────────────── -->
+    <section class="section birthday-section" id="birthday" aria-labelledby="birthdayHeading">
+      <div class="birthday-inner">
+        <div class="bunting" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <header class="section-head reveal">
+          <span class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-cake"></use></svg> the birthday corner</span>
+          <h2 id="birthdayHeading">Your very own <em>birthday corner</em></h2>
+          <p>There is cake, there are candles, and there is a whole lot of love with your name on it.</p>
+        </header>
+
+        <div class="birthday-grid">
+          <div class="cake-card reveal">
+            <div class="cake-stage">
+              <span class="cake-halo" aria-hidden="true"></span>
+              <span class="cake-star cs1" aria-hidden="true">✦</span>
+              <span class="cake-star cs2" aria-hidden="true">✧</span>
+              <span class="cake-star cs3" aria-hidden="true">✦</span>
+              <span class="cake-star cs4" aria-hidden="true">♡</span>
+              <span class="cake-star cs5" aria-hidden="true">✧</span>
+
+              <div class="cake">
+                <div class="candles" role="group" aria-label="Five birthday candles. Press a candle to blow it out or light it again.">
+                  <button class="candle is-lit" type="button" data-candle="1" aria-pressed="true" aria-label="Candle 1: lit. Press to blow out.">
+                    <span class="flame" aria-hidden="true"></span><span class="smoke" aria-hidden="true"></span><span class="wick" aria-hidden="true"></span><span class="candle-stick" aria-hidden="true"></span>
+                  </button>
+                  <button class="candle is-lit" type="button" data-candle="2" aria-pressed="true" aria-label="Candle 2: lit. Press to blow out.">
+                    <span class="flame" aria-hidden="true"></span><span class="smoke" aria-hidden="true"></span><span class="wick" aria-hidden="true"></span><span class="candle-stick" aria-hidden="true"></span>
+                  </button>
+                  <button class="candle is-lit" type="button" data-candle="3" aria-pressed="true" aria-label="Candle 3: lit. Press to blow out.">
+                    <span class="flame" aria-hidden="true"></span><span class="smoke" aria-hidden="true"></span><span class="wick" aria-hidden="true"></span><span class="candle-stick" aria-hidden="true"></span>
+                  </button>
+                  <button class="candle is-lit" type="button" data-candle="4" aria-pressed="true" aria-label="Candle 4: lit. Press to blow out.">
+                    <span class="flame" aria-hidden="true"></span><span class="smoke" aria-hidden="true"></span><span class="wick" aria-hidden="true"></span><span class="candle-stick" aria-hidden="true"></span>
+                  </button>
+                  <button class="candle is-lit" type="button" data-candle="5" aria-pressed="true" aria-label="Candle 5: lit. Press to blow out.">
+                    <span class="flame" aria-hidden="true"></span><span class="smoke" aria-hidden="true"></span><span class="wick" aria-hidden="true"></span><span class="candle-stick" aria-hidden="true"></span>
+                  </button>
+                </div>
+
+                <div class="cake-tier tier-top" aria-hidden="true">
+                  <span class="frosting"></span>
+                  <span class="drip d1"></span><span class="drip d2"></span><span class="drip d3"></span><span class="drip d4"></span><span class="drip d5"></span><span class="drip d6"></span><span class="drip d7"></span>
+                  <span class="sprinkles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  <span class="pearls"></span>
+                </div>
+                <div class="cake-tier tier-bottom" aria-hidden="true">
+                  <span class="frosting"></span>
+                  <span class="drip d1"></span><span class="drip d2"></span><span class="drip d3"></span><span class="drip d4"></span><span class="drip d5"></span><span class="drip d6"></span><span class="drip d7"></span><span class="drip d8"></span><span class="drip d9"></span>
+                  <span class="sprinkles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  <span class="hearts-row"><svg class="ico"><use href="#i-heart"></use></svg><svg class="ico"><use href="#i-heart"></use></svg><svg class="ico"><use href="#i-heart"></use></svg></span>
+                </div>
+                <div class="cake-stand" aria-hidden="true"><span class="cake-plate"></span><span class="cake-foot"></span></div>
+                <span class="cake-name" aria-hidden="true">Abby</span>
+              </div>
+            </div>
+
+            <div class="cake-controls">
+              <p class="cake-instruction" id="cakeHint">Tap a flame to blow out a candle. Make a wish while you're at it.</p>
+              <div class="cake-control-row">
+                <span class="candle-count" id="candleCount" aria-live="polite">5 of 5 candles glowing</span>
+                <button class="btn btn-ghost btn-tiny" id="relightBtn" type="button" hidden>Relight the candles <span aria-hidden="true">✨</span></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="birthday-letter reveal">
+            <span class="letter-ribbon" aria-hidden="true"><svg class="ico"><use href="#i-bow"></use></svg></span>
+            <div class="birthday-letter-inner">
+              <p class="widget-kicker">a little note for your big day</p>
+              <h3 class="birthday-letter-title">Happy Birthday, <em>Abby!</em></h3>
+              <p class="birthday-message">May your days be filled with little surprises, endless laughter, unexpected happiness, and all the beautiful things you deserve.</p>
+              <p class="birthday-signoff">— from your little universe, with all the love <span aria-hidden="true">♡</span></p>
+
+              <div class="wish-zone">
+                <button class="btn btn-primary btn-big" id="wishBtn" type="button">
+                  <span class="btn-twinkle" aria-hidden="true">✦</span>
+                  Make a birthday wish
+                  <span class="btn-twinkle" aria-hidden="true">✦</span>
+                </button>
+                <p class="wish-message" id="wishMessage" aria-live="polite">Close your eyes, make a wish, and let the sparkles do the rest.</p>
+              </div>
+
+              <div class="letter-stamp" id="letterStamp" hidden aria-hidden="true">
+                <span>wish</span><strong>delivered</strong><span>with love ♡</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 4. Secret surprise ─────────────────────────────── -->
+    <section class="section secret-section" id="secret" aria-labelledby="secretHeading">
+      <div class="secret-inner">
+        <div class="secret-sky" aria-hidden="true">
+          <span class="secret-moon"></span>
+          <span class="secret-star ss1">✦</span><span class="secret-star ss2">✧</span><span class="secret-star ss3">✦</span>
+          <span class="secret-star ss4">·</span><span class="secret-star ss5">✦</span><span class="secret-star ss6">✧</span>
+          <span class="secret-cloud sc1"></span><span class="secret-cloud sc2"></span>
+        </div>
+
+        <header class="section-head section-head-light reveal">
+          <span class="eyebrow eyebrow-light"><svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg> shhh… a secret</span>
+          <h2 id="secretHeading">Some things are better <em>whispered.</em></h2>
+          <p>There is one more thing tucked behind the stars. It was written only for you.</p>
+        </header>
+
+        <div class="secret-stage reveal">
+          <button class="secret-door" id="secretOpenBtn" type="button" aria-controls="secretLetter" aria-expanded="false">
+            <span class="secret-door-glow" aria-hidden="true"></span>
+            <span class="secret-door-lock" aria-hidden="true"><svg class="ico"><use href="#i-lock"></use></svg></span>
+            <span class="secret-door-title">Something is hiding here...</span>
+            <span class="secret-door-sub">press gently to peek <span aria-hidden="true">♡</span></span>
+            <span class="secret-door-spark ds1" aria-hidden="true">✦</span>
+            <span class="secret-door-spark ds2" aria-hidden="true">✧</span>
+          </button>
+
+          <article class="secret-letter" id="secretLetter" aria-labelledby="secretLetterTitle" hidden>
+            <span class="secret-letter-tape tape-left" aria-hidden="true"></span>
+            <span class="secret-letter-tape tape-right" aria-hidden="true"></span>
+            <div class="secret-letter-top">
+              <span class="secret-letter-kicker">a letter for Abby</span>
+              <span class="secret-seal" aria-hidden="true"><svg class="ico"><use href="#i-heart"></use></svg></span>
+            </div>
+            <h3 class="secret-letter-title" id="secretLetterTitle">Open when you need a little reminder</h3>
+            <div class="secret-letter-body" id="secretLetterBody"></div>
+            <div class="secret-letter-sign" id="secretLetterSign" hidden></div>
+            <div class="secret-letter-actions">
+              <button class="btn btn-ghost btn-tiny" id="secretSkipBtn" type="button" hidden>Show it all at once</button>
+              <button class="btn btn-soft btn-tiny" id="secretReplayBtn" type="button" hidden>Read it again <span aria-hidden="true">↻</span></button>
+              <button class="btn btn-ghost btn-tiny" id="secretCloseBtn" type="button" hidden>Tuck it away</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Footer ───────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="footer-bow" aria-hidden="true"><svg class="ico"><use href="#i-bow"></use></svg></div>
+    <p class="footer-script">Made with all the love in this little universe.</p>
+    <p class="footer-small">For Abby — today, and every ordinary Tuesday too. <span aria-hidden="true">♡</span></p>
+    <a class="footer-top-link" href="#surprises">Back to the top of the universe <span aria-hidden="true">↑</span></a>
+  </footer>
+
+  <!-- ── Floating navigation & effects layers ─────────────── -->
+  <nav class="mobile-dock" id="mobileDock" aria-label="Section shortcuts">
+    <a href="#surprises" class="dock-link is-active" data-nav-link="surprises">
+      <svg class="ico" aria-hidden="true"><use href="#i-sparkle"></use></svg><span>Surprises</span>
+    </a>
+    <a href="#playroom" class="dock-link" data-nav-link="playroom">
+      <svg class="ico" aria-hidden="true"><use href="#i-heart"></use></svg><span>Playroom</span>
+    </a>
+    <a href="#birthday" class="dock-link" data-nav-link="birthday">
+      <svg class="ico" aria-hidden="true"><use href="#i-cake"></use></svg><span>Birthday</span>
+    </a>
+    <a href="#secret" class="dock-link" data-nav-link="secret">
+      <svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg><span>Secret</span>
+    </a>
+  </nav>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top" aria-hidden="true" tabindex="-1">
+    <svg class="ico" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+  </button>
+
+  <div class="drift-layer" id="driftLayer" aria-hidden="true"></div>
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
